@@ -163,8 +163,9 @@ def analyze_section(title: str, lines: list[str]) -> dict:
             plain_run = 0
             continue
 
-        if not stripped or stripped.startswith(
-                ("#", "---", "<b>", "<i>", "📌", "🔄", "- ", "1. ", "* ", "![")):
+        if (not stripped
+                or stripped.startswith(("#", "---", "<b>", "<i>", "📌", "🔄", "- ", "* ", "!["))
+                or re.match(r"^\d+[.、]\s", stripped)):
             plain_run = 0
             continue
 
