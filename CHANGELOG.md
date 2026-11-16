@@ -5,6 +5,22 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 新增
+
+- `references/tkc-v1.md`：**TKC v1.0（教师重点浓缩版）** 生成规则——教材浓缩型结构 + 逐条原文锚点 + 主动回忆；
+  替代 BPA v1.0 的九槽位模板。
+- `scripts/check_review_detail.py`：新增 `--mode condensed` 与 `release_teacher_keypoint_condensed` 档位；
+  检查考点块要素（原文锚点 / 定义段 / 为什么重要 / 第一性原理 / 视觉断点）、模块核心件套与模板复读比例。
+- `scripts/quality_policy.json`：新增 `release_teacher_keypoint_condensed` 阈值（掌握 600 / 熟悉 320 / 了解 140 字下限，模板复读 ≤5%）。
+
+### 变更
+
+- `references/bpa-v1.md`：退役为跳转桩，指向 `tkc-v1.md`；旧 BPA 产物保留为历史，不追溯回改。
+- `SKILL.md`、`references/medreview.md`、`references/hard-constraints.md`（HC-20b）、`references/review-visual-spec.md`：
+  教师重点路由与门禁口径统一改为 TKC v1.0。
+
 ## [v2.6.0] — 2026-11-07
 
 > **跨宿主编排**：v2.5.0 把「门禁」做成宿主无关的机械约束；本版把「派活」也变成宿主无关的**数据**。

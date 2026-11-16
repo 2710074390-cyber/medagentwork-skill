@@ -5,6 +5,7 @@
 > 单一事实来源：`{SKILL}/scripts/quality_policy.json` 的 `review_detail_*` 阈值。
 > 机械门禁：`{SKILL}/scripts/check_review_detail.py` · 契约 Schema：`{SKILL}/schemas/review_detail.schema.json`。
 > 适用范围：所有**新生成/重新生成**的教师重点版、教学计划版、课程安排版复习资料。旧产物**不追溯、不回改**。
+> **2026-11-16 起**：有教师重点输入的批次改走 `references/tkc-v1.md`（教师重点浓缩版）与 `--mode condensed --profile release_teacher_keypoint_condensed`；本文件的九槽位契约继续服务教学计划版、课程安排版与历史批次。
 
 ---
 
@@ -38,11 +39,11 @@
 
 | 模式 | 触发 | 组织单位 |
 |---|---|---|
-| `teacher_keypoint` | 提供 `输入素材/{科目}/{科目}_教师重点_<学校或日期>.md`，或 MD 中出现 `📌 重点原文（第X条）` | 教师重点条号 + 模块/卡片 |
+| `teacher_keypoint` | 提供 `输入素材/{科目}/{科目}_教师重点_<学校或日期>.md`，或 MD 中出现 `📌 重点原文（第X条）` | 教师重点条号 + 模块/考点块（2026-11-16 起走 TKC，不套九槽位） |
 | `course_schedule` | 提供课程安排文件，或 MD 中出现 ≥2 个 `## 第N周/第N讲/Week N/Lecture N` 标题 | 周 / 讲 / 课时 |
 | `module` | 既无教师重点锚点、也无周讲结构，仅有 `## 模块N` | 模块 / 卡片 |
 
-- **教师重点模式**：教师重点仍是**范围契约（下限）**——逐条覆盖、原文锚定、数值零改写（HC-20 不变）。顺序是：**先逐条覆盖 → 再按九槽位展开 → 最后自测**，不得用概括替代原文。
+- **教师重点模式**：教师重点仍是**范围契约（下限）**——逐条覆盖、原文锚定、数值零改写（HC-20 不变）。TKC v1.0 顺序是：**先逐条覆盖 → 再按「定义段/为什么重要/第一性原理/临床细节」展开 → 最后主动回忆**；旧 BPA 产物才按九槽位检查。
 - **课程安排模式**：每一讲回答「学什么（目标）→ 带着什么来（课前）→ 讲什么（重点）→ 为什么（机制）→ 怎么用（案例）→ 怎么考（映射）→ 会不会（自测）→ 花多久/接哪里（时间与衔接）」。若同时有教师重点，每讲还要标覆盖的条号。
 - **模块模式**：卡片按九槽位分级要求，模块按八块要求；不强制教师重点锚点，但必须保留教材页码。
 
@@ -172,7 +173,14 @@
 ### 6.1 命令
 
 ```bash
-# 教师重点版 / 常规模块版
+# 教师重点浓缩版（TKC v1.0，2026-11-16 起）
+python {SKILL}/scripts/check_review_detail.py \
+  --md "Obsidian产物/教师重点浓缩版/{科目}_教师重点浓缩版_主复习资料.md" \
+  --mode condensed --profile release_teacher_keypoint_condensed \
+  --json-out reports/validate/review_detail_tkc_{科目}.json \
+  --md-out reports/validate/review_detail_tkc_{科目}.md
+
+# 历史 BPA 产物 / 常规模块版（旧口径）
 python {SKILL}/scripts/check_review_detail.py \
   --md "复习资料/{科目}教师重点版/{科目}教师重点版_主复习资料.md" \
   --mode auto --profile release_teacher_keypoint \

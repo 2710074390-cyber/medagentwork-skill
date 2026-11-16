@@ -309,7 +309,7 @@ thresholds:
 
 复习资料**只交付 MD**；视觉与排版口径统一由 `references/review-visual-spec.md` 裁决，避免“提示词一套、渲染器一套”：
 
-- **结构**：BPA v1.0 的 1+7 模块、九槽位卡片、模块八块、附录五件套。
+- **结构**：有教师重点时走 TKC v1.0（教材浓缩型：科目导航 → 模块件套 → 考点块 → 主动回忆）；无教师重点时走教学计划版 D1–D5。BPA v1.0 的九槽位仅用于历史产物。
 - **视觉**：🔴🟡🟢 三色分级必须同时带“掌握/熟悉/了解”文字；5 种 Obsidian Callout；每模块 Callout ≥4 且类型 ≥4、展开区 ≥2；每 3–5 行一个视觉断点。
 - **排版**：正文 15px / 行高 1.8 / 单栏 720–780px；对比表 2–4 张/模块、单元格 ≤20 字；因果链与决策树用 ASCII，禁 Mermaid。
 - **无障碍**：颜色不得作为唯一通道；正文对比度 ≥4.5:1；深色模式使用独立 token。
@@ -360,7 +360,8 @@ python {SKILL}/scripts/kaoyan_picker.py check --file ... --golden-absent
     │   ├── review-detail.md #   HC-26 复习资料详细度契约（九槽位/八块/阈值）
     │   ├── review-visual-spec.md # 复习资料视觉/排版规范（token/字体/卡片/打印/Obsidian）
     │   ├── concept-layer.md #   HC-27 概念标注与概念层（节点/三类边/C1–C8/概念卡）
-    │   ├── bpa-v1.md        #   教师重点蓝图版（BPA v1.0）生成规则
+    │   ├── tkc-v1.md        #   教师重点浓缩版（TKC v1.0）生成规则
+    │   ├── bpa-v1.md        #   已退役（仅跳转到 tkc-v1.md）
     │   ├── host-portability.md # v2.6.0 交接包契约与 L2/L1/L0 三档（跨宿主必读）
     │   └── prompts/         #   五个角色的完整提示词（路径已清洗为分享版）
     ├── scripts/             # 全部门禁/状态/渲染脚本（纯标准库）

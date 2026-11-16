@@ -186,7 +186,7 @@ python {SKILL}/scripts/gate_audit.py --all                           # 审计全
 5. **GATE-A3**：`gate_run.py --stage a3`（D20≠0 且 Bloom 偏差≤15%；PASS 写回执）
 6. **MedFix**（读 `references/medfix.md`）：按质检报告逐项修复，输出到 `最终产物/{batchID}/`（含追溯日志 `source_file_synced: true`）
 7. **GATE-A4 + MD 导出**：先 `gate_run.py --stage a4`（复检 FAIL==0 并写回执；schema 2.0+ 批次再跑 `--stage lv`），再运行 `qbank.py export-md` 生成 `ALL_questions_FIXED.md`（最终交付格式）——**交付口会验 A4 回执，无回执/产物被改过直接拒绝**
-8. **MedReview**（读 `references/medreview.md`；**有教师重点时先读 `references/bpa-v1.md`**）：生成复习资料。**有教师重点/复习大纲输入 → BPA v1.0 强制**：1+7 模块模板 + 八行卡片 + 附录五件套，输出到 `Obsidian产物/教师重点蓝图版/{科目}_教师重点蓝图版_主复习资料.md`（工程副本到 `复习资料/{科目}教师重点版/`）；无教师重点 → 教材浓缩型分层复习手册到 `复习资料/{科目}教学计划版/`。两种情况都要在交付前产出 `中间产物/{batchID}/{科目}_教师重点覆盖矩阵.md`（未覆盖/部分覆盖行数=0）并自跑 `check_keypoint_coverage.py`；**再自跑 `check_review_detail.py`（HC-26 详细度 · 正式交付必须 PASS）**——掌握级九槽位、模块八块、自测答案覆盖三项缺一即 FAIL；**并自跑 `check_review_visual.py`（视觉/排版门禁）**——三色覆盖、Callout 密度、视觉呼吸、展开区、表格、导出兼容任一 FAIL 即返工；交付物必须是**合并后的单一 MD**（分片只留 `中间产物/`）；**最后用 `gate_run.py --batch {batchID} --stage a5 --subject {科目}` 跑门禁并写 a5 回执**（唯一执行面；`a5` 会复跑上述复习资料门禁并把 MD 字节绑进回执）
+8. **MedReview**（读 `references/medreview.md`；**有教师重点时先读 `references/tkc-v1.md`**）：生成复习资料。**有教师重点/复习大纲输入 → TKC v1.0 强制**：教材浓缩型结构 + 逐条原文锚点 + 主动回忆，输出到 `Obsidian产物/教师重点浓缩版/{科目}_教师重点浓缩版_主复习资料.md`（工程副本到 `复习资料/{科目}教师重点版/`）；无教师重点 → 教材浓缩型分层复习手册到 `复习资料/{科目}教学计划版/`。两种情况都要在交付前产出 `中间产物/{batchID}/{科目}_教师重点覆盖矩阵.md`（未覆盖/部分覆盖行数=0）并自跑 `check_keypoint_coverage.py`；**再自跑 `check_review_detail.py`（有教师重点时 `--mode condensed --profile release_teacher_keypoint_condensed`，不查九槽位）**——卡片达标率、模块八件套、模板复读比例任一 FAIL 即返工；**并自跑 `check_review_visual.py`（视觉/排版门禁）**——三色覆盖、Callout 密度、视觉呼吸、展开区、表格、导出兼容任一 FAIL 即返工；交付物必须是**合并后的单一 MD**（分片只留 `中间产物/`）；**最后用 `gate_run.py --batch {batchID} --stage a5 --subject {科目}` 跑门禁并写 a5 回执**（唯一执行面；`a5` 会复跑上述复习资料门禁并把 MD 字节绑进回执）
 9. **终审**：`gate_check.py --batch {batchID} --stage final`（质量汇总门禁，**不在回执链内**：其检查读 `workflow_state` 自述字段，本 skill 流程不机械产生，故不作交付前置；可手动跑并按其提示补状态）→ **有教师重点输入时加跑 `check_keypoint_coverage.py`（HC-20，已并入 `--stage a5`）** → **题库/押题卷批次加跑 `check_source_concepts.py`（HC-27 概念标注，schema 2.1）**；有 KC 注册表时加跑 `check_concept_graph.py`（概念图 C1–C8）→ 用户审查 → 签收置 APPROVED → 用户手动把金标准题移入 `GoldenSet/`（仅用户操作）
 
 ### 4.1 阶段门禁与质量基准（HC-25）
@@ -277,7 +277,7 @@ python {SKILL}/scripts/qbank.py export-md --file 最终产物/{batchID}/ALL_ques
 
 # HTML 渲染（可选交付）
 python {SKILL}/scripts/render_qbank_html.py --input 题库.json --output 题库.html --title "..."
-# 复习资料不再产出 HTML（BPA v1.0 / 2026-10-22 起只交付 MD）
+# 复习资料不再产出 HTML（TKC v1.0 / 2026-11-16 起只交付 MD）
 
 # 状态与契约
 python {SKILL}/scripts/workflow_state.py --show {batchID}
@@ -296,7 +296,7 @@ python {SKILL}/scripts/contract_check.py --batch {batchID}   # 产物 vs schemas
 | 产物 | 交付格式 | 说明 |
 |---|---|---|
 | 题库 | **JSON（机器可读源）+ MD（用户可读交付）** | MD 由 `qbank.py export-md` 生成，✅ 答案标记/解析/页码 |
-| 复习资料 | **仅 MD**（有教师重点时走 BPA v1.0：`Obsidian产物/教师重点蓝图版/`） | HTML 交付已下线；仅用 Obsidian/PDF 兼容的 Markdown 子集，禁 Mermaid（用 ASCII 图）；PDF 人工导出 |
+| 复习资料 | **仅 MD**（有教师重点时走 TKC v1.0：`Obsidian产物/教师重点浓缩版/`） | HTML 交付已下线；仅用 Obsidian/PDF 兼容的 Markdown 子集，禁 Mermaid（用 ASCII 图）；PDF 人工导出 |
 | 押题卷 | **MD**（`押题卷_{科目}_{N}题.md`；题型归一为 单选题/多选题/判断题） | HTML 交付已下线（`assets/quiz_template.html` 仅历史遗留）；PDF 一律人工上传 |
 
 - 交付前必须过 `verify_produce_rules.py`（FAIL==0）；PDF 一律人工上传，管线/脚本禁止生成

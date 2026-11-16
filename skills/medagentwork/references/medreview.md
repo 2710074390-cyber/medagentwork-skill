@@ -7,7 +7,7 @@
 ## 必读文件（按顺序）
 
 1. `references/hard-constraints.md` — 硬约束全集（**HC-20 教师重点原文锚定为不可违反项；HC-26 详细度契约为交付准入项**）
-2. `references/bpa-v1.md` — **BPA v1.0 教师重点蓝图版生成规则**（有教师重点输入时强制，优先级高于本文其余排版约定）
+2. `references/tkc-v1.md` — **TKC v1.0 教师重点浓缩版生成规则**（有教师重点输入时强制，优先级高于本文其余排版约定；`bpa-v1.md` 已退役）
 3. `references/review-detail.md` — **HC-26 详细度契约**（九槽位 / 分级阈值 / 反注水规则 / 模块八块 / 课程安排八块 / 门禁口径）
 4. `references/review-visual-spec.md` — **视觉/排版规范**（设计 token、字体、卡片/表格/封面、打印、Obsidian 基线、V1–V14；与本文冲突时以该文件为准）
 5. `references/prompts/Agent5_MedReview_Prompt.md` — 完整提示词。**D0 教师重点原文锚定（最高优先：逐条覆盖矩阵 + `📌 重点原文（第X条）：` 落点行 + 「原文锚定 > 原创性」裁决）**、**D6 详细度契约（九槽位 + 案例 + 反注水 + 模块八块）**、LIGHT 设计原则、五维深度体系（D1 第一性原理段 / D2 因果链 / D3 疾病谱系 / D4 鉴别决策树 / D5 跨模块概念地图）、三机械约束 + 导出兼容约束（E1-E3 / V14 自检）、**V17 教师重点覆盖自检 + V18 详细度自检**全部生效。
@@ -16,10 +16,10 @@
 
 | 输入 | 路径 |
 |---|---|
-| 有教师重点 / 复习大纲 / 锚定清单 | **BPA v1.0 强制**：按 `references/bpa-v1.md` 的自适应结构与逐条原文落点生成；不得回退到教材目录平铺 |
+| 有教师重点 / 复习大纲 / 锚定清单 | **TKC v1.0 强制**：按 `references/tkc-v1.md` 的教材浓缩型结构与逐条原文落点生成；不得回退到教材目录平铺或 BPA 九槽位 |
 | 无教师重点 | 按本文的教学计划版流程（D1–D5） |
 
-BPA 版交付路径：`Obsidian产物/教师重点蓝图版/{科目}_教师重点蓝图版_主复习资料.md`（Obsidian vault 可见）；工程副本 `复习资料/{科目}教师重点版/{科目}教师重点版_BPA_主复习资料.md`。**不再产出 HTML**，PDF 由用户从 Obsidian 人工导出。
+TKC 版交付路径：`Obsidian产物/教师重点浓缩版/{科目}_教师重点浓缩版_主复习资料.md`（Obsidian vault 可见）；工程副本 `复习资料/{科目}教师重点版/{科目}教师重点版_TKC_主复习资料.md`。**不再产出 HTML**，PDF 由用户从 Obsidian 人工导出。
 
 ## 执行规则
 
@@ -28,8 +28,8 @@ BPA 版交付路径：`Obsidian产物/教师重点蓝图版/{科目}_教师重�
    - **原文与补写分离**：教师只提供主题名时，锚点原样照录主题，另设「教材补写」或「其他来源补充」，注明可核实来源和真实页码，不把补写拼成教师原文；无法核实则标记待核实并在交付说明列出，不得编造。
    - **主讲去重**：每个知识点确定一处主讲位置，讲透事实、判断条件和安全边界；其他位置只保留必要提示及可定位的主讲位置引用，必要禁忌、关键数字和自测可简短重申，不重复堆字。
    - **来源审计限制**：来源页码、RAG chunk、题库 qid 只记录可核实信息；不得虚构。若来源不可核实，标记待核实并在交付说明列出，不以来源审计通过替代内容覆盖或详细度门禁。
-   - **旧门禁过渡**：`check_keypoint_coverage.py` 继续作为教师重点逐条覆盖与硬事实缺失检查；旧版固定 1+7、八行字段、每模块配额等结构自检仅适用于历史产物或兼容检查，不得阻断按自适应规则生成的新资料。新资料仍须通过当前 `check_review_detail.py` 详细度门禁及适用的质量阶段门禁。
-2. **输出**：主复习资料 MD 写入 `复习资料/{科目}教学计划版/{科目}_主复习资料.md`；**有教师重点时**按 BPA 路径写入 `Obsidian产物/教师重点蓝图版/{科目}_教师重点蓝图版_主复习资料.md`（并复制工程副本到 `复习资料/{科目}教师重点版/`）。**交付只出 MD**：不生成 HTML、不生成 PDF。
+   - **门禁口径**：`check_keypoint_coverage.py` 继续作为教师重点逐条覆盖与硬事实缺失检查；**有教师重点时详细度走 `--mode condensed --profile release_teacher_keypoint_condensed`**（不查九槽位），教学计划版仍走原 profile。BPA v1.0 的九槽位/八行字段/固定 1+7 自检只适用于历史产物。
+2. **输出**：主复习资料 MD 写入 `复习资料/{科目}教学计划版/{科目}_主复习资料.md`；**有教师重点时**按 TKC 路径写入 `Obsidian产物/教师重点浓缩版/{科目}_教师重点浓缩版_主复习资料.md`（并复制工程副本到 `复习资料/{科目}教师重点版/`）。**交付只出 MD**：不生成 HTML、不生成 PDF。
 3. **三机械约束（不可回退）**：
    - D1 段后必有 callout/展开区；全文 callout ≥ 模块数×4、展开区（`#### 🔬 展开：`）≥ 模块数×2
    - 对比表与 D2 因果链互补，不可互相替代
@@ -39,11 +39,11 @@ BPA 版交付路径：`Obsidian产物/教师重点蓝图版/{科目}_教师重�
    - 术语同意异名对照表（HC-9）
    - 来源锚点必须标注教材页码，不可只写「大纲」（HC-11）
 5. **教师重点覆盖矩阵（D0 · 有教师重点输入时强制）**：交付前逐条对照教师重点原文，输出 `中间产物/{batchID}/{科目}_教师重点覆盖矩阵.md`（**过程产物，严禁写入交付 MD 正文**）；「未覆盖 / 部分覆盖」行数必须为 0，否则**先补写复习资料再输出**。完成后自跑门禁：`python {SKILL}/scripts/check_keypoint_coverage.py --keypoints <教师重点原文> --md 复习资料/{科目}教学计划版/{科目}_主复习资料.md`（exit 1 → 返工补写）。无教师重点输入 → 显式标注 SKIPPED（不视为通过）。
-6. **详细度契约（D6 · HC-26 · 正式交付必须 PASS）**：每张卡按分级填满九槽位（掌握级另加 `🏥 案例`），每个模块八块齐全，自测答案必须进附录；生成后自跑
+6. **详细度契约（D6 · HC-26 · 正式交付必须 PASS）**：按知识类型与分级写足内容，不套九槽位。有教师重点时生成后自跑
    ```bash
-   python {SKILL}/scripts/check_review_detail.py --md <主复习资料 MD> --mode auto --profile release_teacher_keypoint
+   python {SKILL}/scripts/check_review_detail.py --md <主复习资料 MD> --mode condensed --profile release_teacher_keypoint_condensed
    ```
-   FAIL 时按报告里的 `cards[].missing_slots` / `modules[].missing_blocks` 逐项补写后重跑。**先覆盖、再展开、最后自测**——不得用概括替代原文，不得用空话凑字数。
-   **视觉/排版**：再跑 `python {SKILL}/scripts/check_review_visual.py --md <主复习资料 MD> --profile release_teacher_keypoint`；三色覆盖、Callout 密度、视觉呼吸、展开区、表格、导出兼容任一 FAIL → 按 `references/review-visual-spec.md` 返工。
+   FAIL 时按报告里的 `cards[].missing_slots`（此处为「定义段/为什么重要/第一性原理/视觉断点/原文锚点」）与 `modules[].missing_blocks` 逐项补写后重跑。**先覆盖、再展开、最后主动回忆**——不得用概括替代原文，不得用模板句凑字数。
+   **视觉/排版**：再跑 `python {SKILL}/scripts/check_review_visual.py --md <主复习资料 MD> --profile release_teacher_keypoint_condensed`；三色覆盖、Callout 密度、视觉呼吸、展开区、表格、导出兼容任一 FAIL → 按 `references/review-visual-spec.md` 返工。
 7. **单一文件交付**：模块可以分片生成（`中间产物/{batchID}/`），但交付目录里**只能有一份合并后的 MD**，附录随合并写回；详细度与 V14 自检只对合并后的文件运行。
-8. **完成后报告**：文件路径 + 行数/模块数 + 三机械约束达标情况（callout/展开区计数）+ V14 导出兼容自检结果 + **视觉门禁（`check_review_visual.py` 结论/三色覆盖/Callout/展开区/表格）** + **V17 教师重点覆盖（覆盖矩阵未覆盖行数=0 + `check_keypoint_coverage.py` 结果；无教师重点输入则 SKIPPED）** + **V18 详细度（`check_review_detail.py` 总分/卡片达标率/自测答案覆盖/模块八块）**。
+8. **完成后报告**：文件路径 + 行数/模块数 + 三机械约束达标情况（callout/展开区计数）+ V14 导出兼容自检结果 + **视觉门禁（`check_review_visual.py` 结论/三色覆盖/Callout/展开区/表格）** + **V17 教师重点覆盖（覆盖矩阵未覆盖行数=0 + `check_keypoint_coverage.py` 结果；无教师重点输入则 SKIPPED）** + **V18 详细度（condensed 档：卡片达标率/掌握级达标率/模块八件套/模板复读比例）**。

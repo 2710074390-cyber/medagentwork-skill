@@ -103,9 +103,11 @@ def review_mds_for(subject: str):
     """主复习资料 MD。给定科目时只认该科目（避免把别科的 MD 算进本批）。"""
     if not subject:
         return _glob(["复习资料/*/*主复习资料*.md",
+                      "Obsidian产物/教师重点浓缩版/*主复习资料*.md",
                       "Obsidian产物/教师重点蓝图版/*主复习资料*.md"])
     return _glob([f"复习资料/{subject}教学计划版/*主复习资料*.md",
                   f"复习资料/{subject}教师重点版/*主复习资料*.md",
+                  f"Obsidian产物/教师重点浓缩版/{subject}*主复习资料*.md",
                   f"Obsidian产物/教师重点蓝图版/{subject}*主复习资料*.md"])
 
 
