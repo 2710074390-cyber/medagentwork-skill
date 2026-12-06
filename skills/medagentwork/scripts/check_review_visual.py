@@ -45,6 +45,13 @@ APPENDIX_HEADING_RE = re.compile(
     r"科目蓝图|阅读路径|记忆主轴|高频陷阱|疾病谱系|概念地图)",
     re.I,
 )
+# TKC v1.0（教材浓缩版）口径：
+#   - 「## 模块速览地图」等导航段不是内容模块（此前被 CONTENT_HEADING_RE 误判为模块）
+#   - 「#### 📖 深讲 / 📚 教材旁支 / 🩺 病例推演」是辅助块，不是考点卡片，不计入 V1 分母
+# 仅在 release_teacher_keypoint_condensed 档位生效，其他档位行为不变。
+TKC_AUX_CARD_PREFIXES = ("📖", "📚", "🩺")
+TKC_NAV_HEADING_RE = re.compile(r"^##\s+.*(速览地图|导航|总览|地图)")
+
 CALLOUT_RE = re.compile(r"^>\s*\[!(\w+)\]")
 
 PASS = "PASS"
@@ -80,7 +87,7 @@ def load_thresholds(profile: str, policy_path: Path) -> dict:
     return out
 
 
-def split_sections(lines: list[str]) -> list[dict]:
+def split_sections(lines: list[str], tkc: bool = False) -> list[dict]:
     """按模块/周讲标题切分；没有匹配标题时整篇视为一个内容段。"""
     sections: list[dict] = []
     title = "全文"
@@ -97,6 +104,8 @@ def split_sections(lines: list[str]) -> list[dict]:
                 sections.append({"title": title, "lines": body, "content": is_content})
             title = stripped[3:].strip()
             is_content = bool(CONTENT_HEADING_RE.match(stripped))
+            if tkc and TKC_NAV_HEADING_RE.match(stripped):
+                is_content = False
             body = []
             continue
         body.append(line)
@@ -110,7 +119,7 @@ def split_sections(lines: list[str]) -> list[dict]:
     return content
 
 
-def analyze_section(title: str, lines: list[str]) -> dict:
+def analyze_section(title: str, lines: list[str], tkc: bool = False) -> dict:
     data = {
         "title": title,
         "cards": 0,
@@ -139,6 +148,8 @@ def analyze_section(title: str, lines: list[str]) -> dict:
             heading = stripped[5:].strip()
             if heading.startswith("🔬"):
                 data["expand"] += 1
+            elif tkc and heading.startswith(TKC_AUX_CARD_PREFIXES):
+                pass  # TKC 辅助块（深讲/教材旁支/病例推演），不计入考点卡片
             elif not heading.startswith(("🏥", "📌", "🔄")):
                 data["cards"] += 1
                 if heading.startswith(("🔴", "🟡", "🟢")) or re.search(
@@ -230,7 +241,9 @@ def build_report(md_path: Path, profile: str, mode: str, thresholds: dict,
 
     text = md_path.read_text(encoding="utf-8", errors="replace")
     lines = text.splitlines()
-    sections = [analyze_section(s["title"], s["lines"]) for s in split_sections(lines)]
+    tkc = profile == "release_teacher_keypoint_condensed"
+    sections = [analyze_section(s["title"], s["lines"], tkc)
+                for s in split_sections(lines, tkc)]
     scan = global_scan(lines)
 
     checks: list[dict] = []
