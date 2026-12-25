@@ -1085,8 +1085,11 @@ def gate_learning_value(batch_id, batch_data, mode='advisory'):
     blocking = list(card.get('blocking_issues') or [])
     warnings = list(card.get('warnings') or [])
 
+    crit_brief = ", ".join(
+        f"{d.get('id')}:{d.get('score')}" for d in critical
+    )
     reason = (f'overall={overall:.2f}/5，关键维度 '
-              f'{", ".join(f"{d.get('id')}:{d.get('score')}" for d in critical)}，'
+              f'{crit_brief}，'
               f'warnings={len(warnings)}')
     if mode == 'advisory':
         status = 'WARN' if (overall < 3.5 or low or blocking) else 'PASS'
