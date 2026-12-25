@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **2026-12-24 · TKC 可读性增强版定版**：以《外科学（二）教师重点版_可读性增强版》（165 页）为样板，将“一句话结论 + 正文语义粗体/固定语义色 + 长段拆分 + 圆圈序号列表化 + 重点表格行”定为**所有主复习资料默认生成标准**；`review-visual-spec.md`、`tkc-v1.md`、`medreview.md`、`hard-constraints.md`（HC-20c）、`Agent5_MedReview_Prompt.md`、`SKILL.md` 同步更新，保持 Obsidian 白底单栏与原生 Callout 观感，不做自定义 HTML 彩色卡片重排。
 - `references/bpa-v1.md`：退役为跳转桩，指向 `tkc-v1.md`；旧 BPA 产物保留为历史，不追溯回改。
 - `SKILL.md`、`references/medreview.md`、`references/hard-constraints.md`（HC-20b）、`references/review-visual-spec.md`：
   教师重点路由与门禁口径统一改为 TKC v1.0。
