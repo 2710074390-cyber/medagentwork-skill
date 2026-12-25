@@ -307,14 +307,15 @@ thresholds:
 
 ## 复习资料视觉规范
 
-复习资料**只交付 MD**；视觉与排版口径统一由 `references/review-visual-spec.md` 裁决，避免“提示词一套、渲染器一套”：
+复习资料**只交付 MD**；视觉与可读性口径统一由 `references/review-visual-spec.md` 裁决（**TKC 可读性增强版，2026-12-24 定版**），避免“提示词一套、渲染器一套”：
 
 - **结构**：有教师重点时走 TKC v1.0（教材浓缩型：科目导航 → 模块件套 → 考点块 → 主动回忆）；无教师重点时走教学计划版 D1–D5。BPA v1.0 的九槽位仅用于历史产物。
-- **视觉**：🔴🟡🟢 三色分级必须同时带“掌握/熟悉/了解”文字；5 种 Obsidian Callout；每模块 Callout ≥4 且类型 ≥4、展开区 ≥2；每 3–5 行一个视觉断点。
-- **排版**：正文 15px / 行高 1.8 / 单栏 720–780px；对比表 2–4 张/模块、单元格 ≤20 字；因果链与决策树用 ASCII，禁 Mermaid。
-- **无障碍**：颜色不得作为唯一通道；正文对比度 ≥4.5:1；深色模式使用独立 token。
-- **打印/Obsidian**：可选 `assets/review-visual.css`（复制到 `.obsidian/snippets/` 启用）；PDF 由用户从 Obsidian 人工导出。
-- **门禁**：`check_review_visual.py`（V1–V5 + V14）已接入 `quality_gate.py` 的 `review_visual` 检查；`<details>/<summary>` 已禁用，HTML 不是交付物。
+- **可读性增强（默认）**：每个考点开头 `> [!INFO] 一句话结论`；正文用 `<b class="term">`（深蓝术语）与 `<b class="num">`（红色关键数字）加粗，段首标签 `<b class="lbl">`；每段最多 4 术语 + 5 数字，单段 ≤220 字，圆圈序号改列表；固定语义色（红=数字/最易错、蓝=术语/标题、紫=机制、绿=口诀/处理、橙=陷阱、深玫红=红线）。
+- **视觉**：Obsidian 白底单栏 + 原生标题/Callout/表格；🔴🟡🟢 三色分级必须同时带“掌握/熟悉/了解”文字；INFO/MECH/WARNING/TIP/IMPORTANT/NOTE 六类 Callout；每模块 Callout ≥4、展开区 ≥2；不做自定义 HTML 彩色卡片/多栏重排。
+- **排版/打印**：单段 ≤220 字；对比表 ≤5 列、单元格 ≤20 字、重点行标色；因果链与决策树用 ASCII，禁 Mermaid；打印基线为 A4、正文 10.2pt/行高 1.66、H2 16.3pt 深蓝、H4 11.2pt 红色（详见规范 §3）。
+- **无障碍**：颜色不得作为唯一通道；正文对比度 ≥4.5:1；掌握/熟悉/了解同时靠文字标签区分。
+- **打印/Obsidian**：可选 `assets/review-visual.css`（复制到 `.obsidian/snippets/` 启用，含 `term/num/lbl` 语义色）；PDF 由用户从 Obsidian 人工导出。
+- **门禁**：`check_review_visual.py`（V1–V5 + V14）已接入 `quality_gate.py` 的 `review_visual` 检查；V14 支持带 `term/num/lbl` 类的 `<b>`；`<details>/<summary>` 已禁用，HTML 不是交付物；V19 可读性抽检按规范 §6.2 执行。
 
 > 视觉规范是基线，不保证所有 Obsidian 主题/导出设置下外观完全一致；主题覆盖时以实际阅读视图与打印结果为准。
 
@@ -358,9 +359,9 @@ python {SKILL}/scripts/kaoyan_picker.py check --file ... --golden-absent
     │   ├── hard-constraints.md  #   HC/D/R 硬约束全集（HC-0 ~ HC-27 教训库）
     │   ├── quality-gate.md  #   HC-25 全流程质量基准与 R0–R4 阶段门禁
     │   ├── review-detail.md #   HC-26 复习资料详细度契约（九槽位/八块/阈值）
-    │   ├── review-visual-spec.md # 复习资料视觉/排版规范（token/字体/卡片/打印/Obsidian）
+    │   ├── review-visual-spec.md # 复习资料视觉/可读性规范（TKC 可读性增强版：Obsidian 白底单栏/语义色/打印/V19）
     │   ├── concept-layer.md #   HC-27 概念标注与概念层（节点/三类边/C1–C8/概念卡）
-    │   ├── tkc-v1.md        #   教师重点浓缩版（TKC v1.0）生成规则
+    │   ├── tkc-v1.md        #   教师重点浓缩版（TKC v1.0 可读性增强版）生成规则
     │   ├── bpa-v1.md        #   已退役（仅跳转到 tkc-v1.md）
     │   ├── host-portability.md # v2.6.0 交接包契约与 L2/L1/L0 三档（跨宿主必读）
     │   └── prompts/         #   五个角色的完整提示词（路径已清洗为分享版）

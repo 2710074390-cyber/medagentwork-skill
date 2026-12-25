@@ -3,7 +3,7 @@
 """check_review_visual.py — 复习资料视觉/排版门禁（V1–V5 + V14）
 
 规范单一事实来源：references/review-visual-spec.md
-检查对象：复习资料 MD（BPA 教师重点版 / 教学计划版 / 课程安排版）
+检查对象：复习资料 MD（TKC 教师重点版 / 教学计划版 / 课程安排版）
 
 自动可判定项：
   V1 三色覆盖：#### 卡片标题中带 🔴🟡🟢 的比例
@@ -11,7 +11,8 @@
   V3 视觉呼吸：连续纯文本行数
   V4 展开区：每模块 #### 🔬 展开 数量；禁用 <details>/<summary>
   V5 表格：每模块表格块数量
-  V14 导出兼容：禁用 Mermaid、禁用 ** 强调、<b>/<i> 必须配对
+  V14 导出兼容：禁用 Mermaid、禁用 ** 强调、<b>（含 class="term|num|lbl"）/ <i> 必须配对
+  V19（人工抽检，见规范 §6.2）：一句话结论、语义粗体、长段拆分、列表化、重点表格行
 
 退出码：0 = PASS/WARN；1 = FAIL；2 = SKIP（文件缺失/无内容）
 """
@@ -175,7 +176,7 @@ def analyze_section(title: str, lines: list[str], tkc: bool = False) -> dict:
             continue
 
         if (not stripped
-                or stripped.startswith(("#", "---", "<b>", "<i>", "📌", "🔄", "- ", "* ", "!["))
+                or stripped.startswith(("#", "---", "<b", "<i", "📌", "🔄", "- ", "* ", "!["))
                 or re.match(r"^\d+[.、]\s", stripped)):
             plain_run = 0
             continue
@@ -213,7 +214,8 @@ def global_scan(lines: list[str]) -> dict:
         if "<details" in lower or "</details" in lower or "<summary" in lower:
             result["details"] += 1
         result["double_star"] += stripped.count("**")
-        result["b_open"] += stripped.count("<b>")
+        # 可读性增强版允许语义粗体：<b> / <b class="term|num|lbl">
+        result["b_open"] += len(re.findall(r'<b(?:\s+class="(?:term|num|lbl)")?>', stripped))
         result["b_close"] += stripped.count("</b>")
         result["i_open"] += stripped.count("<i>")
         result["i_close"] += stripped.count("</i>")

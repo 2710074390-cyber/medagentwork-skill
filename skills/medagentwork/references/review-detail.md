@@ -6,6 +6,7 @@
 > 机械门禁：`{SKILL}/scripts/check_review_detail.py` · 契约 Schema：`{SKILL}/schemas/review_detail.schema.json`。
 > 适用范围：所有**新生成/重新生成**的教师重点版、教学计划版、课程安排版复习资料。旧产物**不追溯、不回改**。
 > **2026-11-16 起**：有教师重点输入的批次改走 `references/tkc-v1.md`（教师重点浓缩版）与 `--mode condensed --profile release_teacher_keypoint_condensed`；本文件的九槽位契约继续服务教学计划版、课程安排版与历史批次。
+> **2026-12-24 起**：所有主复习资料在结构与详细度之外，一律执行 `references/review-visual-spec.md` 的 **TKC 可读性增强版**（一句话结论、正文语义粗体/固定语义色、长段拆分、列表化、重点表格行；Obsidian 白底单栏观感）。
 
 ---
 
